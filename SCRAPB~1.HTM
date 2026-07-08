@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korea → Japan · September 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Karla:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5efe4;
+    --paper-deep: #ece3d2;
+    --card: #fffdf7;
+    --ink: #2e2a24;
+    --ink-soft: #6f675b;
+    --line: rgba(46,42,36,.12);
+
+    /* one ink color per couple/person */
+    --c-sunerik: #b5484d;
+    --c-miajonas: #2f6f8f;
+    --c-live: #6d8f3c;
+    --c-krisanna: #8a5fa8;
+
+    --radius: 4px;
+    --shadow-sm: 0 1px 3px rgba(46,42,36,.10), 0 4px 14px rgba(46,42,36,.08);
+    --shadow-md: 0 2px 6px rgba(46,42,36,.12), 0 10px 28px rgba(46,42,36,.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Karla', -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 500px at 70% -10%, rgba(255,255,255,.55), transparent 60%),
+      var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 48px 24px 96px; }
+
+  /* ---------- header ---------- */
+  header { text-align: center; margin-bottom: 48px; position: relative; }
+
+  .kicker {
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    font-weight: 800; color: var(--ink-soft); margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Caveat', cursive; font-weight: 700;
+    font-size: clamp(44px, 7vw, 72px); line-height: 1.05; letter-spacing: -.01em;
+  }
+  h1 .arrow { color: var(--c-sunerik); }
+  .sub { margin-top: 12px; color: var(--ink-soft); font-size: 17px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  .stamp {
+    position: absolute; top: -8px; right: 4%;
+    font-family: 'Caveat', cursive; font-size: 15px; font-weight: 700;
+    color: var(--c-miajonas); border: 2px solid var(--c-miajonas); border-radius: 50%;
+    width: 84px; height: 84px; display: grid; place-items: center; text-align: center;
+    transform: rotate(12deg); opacity: .5; line-height: 1.15; padding: 6px;
+  }
+  @media (max-width: 720px) { .stamp { display: none; } }
+
+  /* ---------- filter chips ---------- */
+  .filters {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+    padding: 14px 16px; margin: 0 -16px 40px;
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .chip {
+    font: 600 14px 'Karla', sans-serif; color: var(--ink-soft);
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+  }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .chip[aria-pressed="true"] { color: #fffdf7; border-color: transparent; }
+  .chip[data-author="all"][aria-pressed="true"] { background: var(--ink); }
+  .chip[data-author="sunerik"] { color: var(--c-sunerik); }
+  .chip[data-author="sunerik"][aria-pressed="true"] { background: var(--c-sunerik); color: #fff; }
+  .chip[data-author="miajonas"] { color: var(--c-miajonas); }
+  .chip[data-author="miajonas"][aria-pressed="true"] { background: var(--c-miajonas); color: #fff; }
+  .chip[data-author="live"] { color: var(--c-live); }
+  .chip[data-author="live"][aria-pressed="true"] { background: var(--c-live); color: #fff; }
+  .chip[data-author="krisanna"] { color: var(--c-krisanna); }
+  .chip[data-author="krisanna"][aria-pressed="true"] { background: var(--c-krisanna); color: #fff; }
+
+  /* ---------- day dividers ---------- */
+  .day {
+    display: flex; align-items: center; gap: 16px;
+    margin: 56px 0 28px;
+  }
+  .day:first-of-type { margin-top: 0; }
+  .day::before, .day::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+  .day-label { text-align: center; }
+  .day-label .d {
+    font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; line-height: 1;
+  }
+  .day-label .meta { font-size: 13px; color: var(--ink-soft); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+
+  /* ---------- masonry ---------- */
+  .grid { columns: 3 300px; column-gap: 28px; }
+  .grid > * { break-inside: avoid; margin-bottom: 28px; }
+
+  /* ---------- entry cards ---------- */
+  .entry {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow-sm); padding: 14px 14px 18px;
+    position: relative; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .entry:hover { transform: translateY(-3px) rotate(0deg) !important; box-shadow: var(--shadow-md); z-index: 2; }
+  .grid .entry:nth-child(3n+1) { transform: rotate(-.7deg); }
+  .grid .entry:nth-child(3n+2) { transform: rotate(.6deg); }
+  .grid .entry:nth-child(4n+3) { transform: rotate(-.4deg); }
+
+  /* washi tape */
+  .entry::before {
+    content: ""; position: absolute; top: -10px; left: 50%;
+    width: 92px; height: 22px; transform: translateX(-50%) rotate(-2deg);
+    background: rgba(214, 187, 132, .55);
+    border-left: 1px dashed rgba(255,255,255,.5); border-right: 1px dashed rgba(255,255,255,.5);
+  }
+  .entry[data-author="miajonas"]::before { background: rgba(122, 168, 190, .45); transform: translateX(-50%) rotate(1.5deg); }
+  .entry[data-author="live"]::before { background: rgba(158, 185, 112, .45); }
+  .entry[data-author="krisanna"]::before { background: rgba(178, 146, 202, .4); transform: translateX(-50%) rotate(2deg); }
+
+  .photo { position: relative; background: var(--paper-deep); border-radius: 2px; overflow: hidden; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo + .photo { margin-top: 8px; }
+
+  .play {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(20,16,10,.18);
+  }
+  .play span {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(255,253,247,.92); box-shadow: var(--shadow-md);
+    display: grid; place-items: center;
+  }
+  .play svg { margin-left: 3px; }
+  .duration {
+    position: absolute; right: 8px; bottom: 8px;
+    background: rgba(20,16,10,.65); color: #fffdf7;
+    font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  }
+
+  .caption { padding: 12px 4px 0; font-size: 15px; }
+  .caption p + p { margin-top: 8px; }
+
+  /* text-only note variant */
+  .entry.note {
+    background:
+      repeating-linear-gradient(var(--card) 0 27px, rgba(47,111,143,.14) 27px 28px);
+    padding-top: 30px;
+  }
+  .entry.note .caption { font-family: 'Caveat', cursive; font-size: 22px; line-height: 28px; padding-top: 0; }
+
+  .byline {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin-top: 12px; padding: 10px 4px 0; border-top: 1px dashed var(--line);
+  }
+  .who { font-family: 'Caveat', cursive; font-size: 21px; font-weight: 700; }
+  .entry[data-author="sunerik"] .who { color: var(--c-sunerik); }
+  .entry[data-author="miajonas"] .who { color: var(--c-miajonas); }
+  .entry[data-author="live"] .who { color: var(--c-live); }
+  .entry[data-author="krisanna"] .who { color: var(--c-krisanna); }
+  .where { font-size: 12.5px; color: var(--ink-soft); font-weight: 600; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .where .pin { opacity: .7; }
+
+  .hidden { display: none; }
+
+  /* ---------- footer ---------- */
+  footer { text-align: center; margin-top: 72px; color: var(--ink-soft); }
+  footer .heart { font-family: 'Caveat', cursive; font-size: 24px; color: var(--ink); }
+  footer p { font-size: 14px; margin-top: 6px; }
+
+  .empty { text-align: center; padding: 64px 0; color: var(--ink-soft); font-family: 'Caveat', cursive; font-size: 26px; display: none; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 32px 16px 64px; }
+    .grid { columns: 1; }
+    .filters { gap: 6px; }
+    .chip { padding: 8px 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stamp">SEP 2026<br>SEOUL ✈ TOKYO</div>
+    <div class="kicker">Eight friends · One month · Two countries</div>
+    <h1>Korea <span class="arrow">→</span> Japan</h1>
+    <p class="sub">Small moments from the road, posted by us as we go. New entries show up here — no app, no account, just this page.</p>
+  </header>
+
+  <nav class="filters" aria-label="Filter by traveler">
+    <button class="chip" data-author="all" aria-pressed="true">Everyone</button>
+    <button class="chip" data-author="sunerik" aria-pressed="false"><span class="dot"></span>Sun &amp; Erik</button>
+    <button class="chip" data-author="miajonas" aria-pressed="false"><span class="dot"></span>Mia &amp; Jonas</button>
+    <button class="chip" data-author="live" aria-pressed="false"><span class="dot"></span>Live</button>
+    <button class="chip" data-author="krisanna" aria-pressed="false"><span class="dot"></span>Kristoffer &amp; Anna</button>
+  </nav>
+
+  <main id="feed">
+
+    <!-- ============ DAY 1 ============ -->
+    <div class="day" data-day="1">
+      <div class="day-label">
+        <div class="d">Day 1 — We made it</div>
+        <div class="meta">Tue Sep 1 · Seoul</div>
+      </div>
+    </div>
+
+    <section class="grid" data-day="1">
+      <article class="entry" data-author="sunerik">
+        <div class="photo"><img src="https://picsum.photos/seed/seoul-arrival/640/460" alt="Arrival in Seoul" loading="lazy"></div>
+        <div class="caption"><p>14 hours, two flights and one lost neck pillow later — Seoul! The airport train alone is nicer than most things back home. Dropped the bags and went straight for street food.</p></div>
+        <div class="byline"><span class="who">Sun &amp; Erik</span><span class="where"><span class="pin">📍</span> Incheon → Hongdae</span></div>
+      </article>
+
+      <article class="entry note" data-author="live">
+        <div class="caption"><p>Note to self: “I’ll just sleep on the plane” was a lie. Currently horizontal. Wake me for dinner.</p></div>
+        <div class="byline"><span class="who">Live</span><span class="where"><span class="pin">📍</span> Hostel, Hongdae</span></div>
+      </article>
+
+      <article class="entry" data-author="miajonas">
+        <div class="photo"><img src="https://picsum.photos/seed/seoul-night/640/850" alt="First night in Hongdae" loading="lazy"></div>
+        <div class="caption"><p>First night walk. Nobody warned us Hongdae at 22:00 is louder than Oslo on 17. mai. Jonas already bought a bucket hat.</p></div>
+        <div class="byline"><span class="who">Mia &amp; Jonas</span><span class="where"><span class="pin">📍</span> Hongdae, Seoul</span></div>
+      </article>
+    </section>
+
+    <!-- ============ DAY 3 ============ -->
+    <div class="day" data-day="3">
+      <div class="day-label">
+        <div class="d">Day 3 — Palaces &amp; dumplings</div>
+        <div class="meta">Thu Sep 3 · Seoul</div>
+      </div>
+    </div>
+
+    <section class="grid" data-day="3">
+      <article class="entry" data-author="krisanna">
+        <div class="photo"><img src="https://picsum.photos/seed/gyeongbokgung/640/480" alt="Gyeongbokgung palace" loading="lazy"></div>
+        <div class="photo"><img src="https://picsum.photos/seed/hanbok/640/440" alt="Hanbok rental" loading="lazy"></div>
+        <div class="caption"><p>Rented hanbok = free palace entry, and honestly the best photos of the trip so far. Anna refuses to change back into normal clothes.</p></div>
+        <div class="byline"><span class="who">Kristoffer &amp; Anna</span><span class="where"><span class="pin">📍</span> Gyeongbokgung</span></div>
+      </article>
+
+      <article class="entry" data-author="sunerik">
+        <div class="photo">
+          <img src="https://picsum.photos/seed/gwangjang/640/430" alt="Gwangjang market video" loading="lazy">
+          <div class="play"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="#2e2a24"><path d="M5 3l12 7-12 7z"/></svg></span></div>
+          <div class="duration">0:42</div>
+        </div>
+        <div class="caption"><p>The bindaetteok lady at Gwangjang market has been frying these since before we were born and it shows. Sound ON for the sizzle.</p></div>
+        <div class="byline"><span class="who">Sun &amp; Erik</span><span class="where"><span class="pin">📍</span> Gwangjang Market</span></div>
+      </article>
+
+      <article class="entry" data-author="live">
+        <div class="photo"><img src="https://picsum.photos/seed/bukchon/640/800" alt="Bukchon hanok village" loading="lazy"></div>
+        <div class="caption"><p>Escaped the group for a solo morning in Bukchon. Quiet alleys, tiled roofs, one very judgmental cat.</p></div>
+        <div class="byline"><span class="who">Live</span><span class="where"><span class="pin">📍</span> Bukchon Hanok Village</span></div>
+      </article>
+    </section>
+
+    <!-- ============ DAY 6 ============ -->
+    <div class="day" data-day="6">
+      <div class="day-label">
+        <div class="d">Day 6 — Busan bound</div>
+        <div class="meta">Sun Sep 6 · KTX → Busan</div>
+      </div>
+    </div>
+
+    <section class="grid" data-day="6">
+      <article class="entry" data-author="miajonas">
+        <div class="photo"><img src="https://picsum.photos/seed/ktx/640/420" alt="KTX train ride" loading="lazy"></div>
+        <div class="caption"><p>Seoul → Busan at 300 km/h. Vy could never. Jonas timed it: 2h 34min, zero delays, and the coffee cart came twice.</p></div>
+        <div class="byline"><span class="who">Mia &amp; Jonas</span><span class="where"><span class="pin">📍</span> KTX, somewhere fast</span></div>
+      </article>
+
+      <article class="entry" data-author="krisanna">
+        <div class="photo"><img src="https://picsum.photos/seed/gamcheon/640/780" alt="Gamcheon culture village" loading="lazy"></div>
+        <div class="caption"><p>Gamcheon Culture Village looks like someone spilled a paint box down a mountain. We got lost on purpose for two hours.</p></div>
+        <div class="byline"><span class="who">Kristoffer &amp; Anna</span><span class="where"><span class="pin">📍</span> Gamcheon, Busan</span></div>
+      </article>
+
+      <article class="entry note" data-author="sunerik">
+        <div class="caption"><p>Raw fish market verdict: Erik ate the live octopus. Erik regrets the live octopus. More at eleven.</p></div>
+        <div class="byline"><span class="who">Sun &amp; Erik</span><span class="where"><span class="pin">📍</span> Jagalchi Market</span></div>
+      </article>
+
+      <article class="entry" data-author="live">
+        <div class="photo">
+          <img src="https://picsum.photos/seed/haeundae/640/440" alt="Haeundae beach sunset video" loading="lazy">
+          <div class="play"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="#2e2a24"><path d="M5 3l12 7-12 7z"/></svg></span></div>
+          <div class="duration">1:05</div>
+        </div>
+        <div class="caption"><p>Sunset at Haeundae beach with convenience-store beers. The group photo attempt count is at 14 and rising.</p></div>
+        <div class="byline"><span class="who">Live</span><span class="where"><span class="pin">📍</span> Haeundae Beach</span></div>
+      </article>
+    </section>
+
+    <div class="empty" id="empty">Nothing from them yet — check back soon ✏️</div>
+  </main>
+
+  <footer>
+    <div class="heart">— the eight of us ♡</div>
+    <p>New entries appear here as we post them. Updated last: today, probably from a train.</p>
+  </footer>
+</div>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const entries = document.querySelectorAll('.entry');
+  const days = document.querySelectorAll('.day');
+  const grids = document.querySelectorAll('.grid');
+  const empty = document.getElementById('empty');
+
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+    const who = chip.dataset.author;
+    entries.forEach(e => e.classList.toggle('hidden', who !== 'all' && e.dataset.author !== who));
+    // hide day headers whose grid has no visible entries
+    let anyVisible = false;
+    grids.forEach(g => {
+      const visible = g.querySelectorAll('.entry:not(.hidden)').length > 0;
+      g.classList.toggle('hidden', !visible);
+      anyVisible = anyVisible || visible;
+    });
+    days.forEach(d => {
+      const grid = document.querySelector(`.grid[data-day="${d.dataset.day}"]`);
+      d.classList.toggle('hidden', grid.classList.contains('hidden'));
+    });
+    empty.style.display = anyVisible ? 'none' : 'block';
+  }));
+</script>
+</body>
+</html>
